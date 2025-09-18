@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&display=swap');
+        body {
+            font-family: "Baloo Bhaijaan 2", sans-serif;
+            
+        }
+    </style>
+</head>
+<body class="bg-pink-200  min-h-screen">
+    <!-- Navbar -->
+    <nav class="navbar-pink bg-pink-500 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-white text-xl">🌸</span>
+                    <span class="text-white text-lg font-semibold">Plotpot Comics</span>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="font-bold text-white hover:text-pink-200">Home</a>
+                    <a href="Popular.html" class="font-bold text-white hover:text-pink-200">Popular</a>
+                    <a href="Category.html" class="font-bold text-white hover:text-pink-200">Category</a>
+                    <a href="Random.html" class="font-bold text-white hover:text-pink-200">Random</a>
+                </div>
+                
+                <!-- Search & Profile -->
+                <div class="flex items-center space-x-3">
+                    <!-- Search -->
+                    <input 
+                        type="text" 
+                        placeholder="Search..."
+                        class="hidden sm:block bg-white/20 text-white placeholder-white/70 px-3 py-1 rounded-full text-sm focus:outline-none focus:bg-white/30"
+                    >
+                    
+                    <!-- Profile -->
+                    <img 
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23ec4899'/%3E%3Cpath d='M6 26c0-5.5 4.5-10 10-10s10 4.5 10 10' fill='%23ec4899'/%3E%3C/svg%3E"
+                        alt="Profile"
+                        class="w-8 h-8 rounded-full cursor-pointer"
+                    >
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Page Title -->
+        <h1 class="text-4xl font-bold text-center text-pink-800 mb-12">Categories</h1>
+
+        <!-- Categories Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <!-- การ์ดที่ 1 -->
+            <a href="Romance.html" 
+               class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden">
+                <div class="h-40 w-full">
+                    <img src="img/One Summer Day pok.jpg" alt="Romance" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Romance</h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 2 -->
+            <a href="Drama.html" 
+               class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden">
+                <div class="h-40 w-full">
+                    <img src="img/jinxpok.jpg" alt="Drama" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Drama</h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 3 -->
+            <a href="Historical.html" 
+               class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden">
+                <div class="h-40 w-full">
+                    <img src="img/Taming the Tiger pok.jpg" alt="Comedy" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Historical</h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 4 -->
+            <a href="Comedy.html" 
+               class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden">
+                <div class="h-40 w-full">
+                    <img src="img/Love is an Illusion Superstar.jpg" alt="Fantasy" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Slice of Life / Comedy </h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 5 -->
+        
+            <a href="Fantasy.html" 
+            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden ">
+                <div class="h-40 w-full">
+                    <img src="img/Night Song pok.jpg" alt="Romance" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Fantasy</h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+
+
+            <!-- การ์ดที่ 6 -->
+            <a href="Omegaverse.html" 
+               class="bg-white rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer block overflow-hidden ">
+                <div class="h-40 w-full ">
+                    <img src="img/ทะเลรัตติกาล.png" alt="Action" class="w-full h-full object-cover rounded-t-xl">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Omegaverse</h3>
+                    <p class="text-gray-600">100 comics</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

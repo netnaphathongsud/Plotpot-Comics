@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Manhwa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Kanit', sans-serif; 
+    
+    }
+        .navbar-pink {
+            background: #ec4899;
+        }
+        .card-flip {
+            perspective: 1000px;
+            transition: transform 0.6s;
+        }
+        
+        .card-flip.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-400 via-rose-400 to-pink-400 min-h-screen flex flex-col">
+
+    <!-- ✅ Navbar -->
+    <nav class="navbar-pink shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-white text-xl">🌸</span>
+                    <span class="text-white text-lg font-semibold">Plotpot Comics</span>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="font-bold text-white hover:text-pink-200">Home</a>
+                    <a href="Popular.html" class="font-bold text-white hover:text-pink-200">Popular</a>
+                    <a href="Category.html" class="font-bold text-white hover:text-pink-200">Category</a>
+                    <a href="Random.html" class="font-bold text-white hover:text-pink-200">Random</a>
+                </div>
+
+                <!-- Search & Profile -->
+                <div class="flex items-center space-x-3">
+                    <input 
+                        type="text" 
+                        placeholder="search..."
+                        class="hidden sm:block bg-white/20 text-white placeholder-white/70 px-3 py-1 rounded-full text-sm focus:outline-none focus:bg-white/30"
+                    >
+                    <img 
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23ec4899'/%3E%3Cpath d='M6 26c0-5.5 4.5-10 10-10s10 4.5 10 10' fill='%23ec4899'/%3E%3C/svg%3E"
+                        alt="Profile"
+                        class="w-8 h-8 rounded-full cursor-pointer"
+                    >
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M4 6h16M4 12h16M4 18h16">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- ✅ จบ Navbar -->
+<br><br><br><br>
+    <!-- Header -->
+    <div class="text-center py-8">
+        <h1 class="text-6xl font-bold text-white mb-4">🎲 What Should I Read ?</h1>
+        <p class="text-pink-100 text-2xl">กดปุ่มเพื่อสุ่มมันฮวาเรื่องโปรด!</p>
+    </div>
+
+    <!-- ส่วนอื่นๆ ของหน้าเว็บตามเดิม -->
+
+
+    <!-- Cards Container -->
+    <div class="flex justify-center items-center px-4 mb-12">
+        <div class="flex gap-6 items-end">
+            <!-- Card 1 -->
+            <div class="card-flip w-36 h-48" id="card1">
+                <div class="card-inner">
+                    <div class="card-front bg-white shadow-xl flex items-center justify-center">
+                        <span class="text-black text-4xl font-bold">?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card-flip w-36 h-48" id="card2">
+                <div class="card-inner">
+                    <div class="card-front bg-white shadow-xl flex items-center justify-center">
+                        <span class="text-black text-4xl font-bold">?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 (Center - Larger) -->
+            <div class="card-flip w-40 h-56" id="card3">
+                <div class="card-inner">
+                    <div class="card-front bg-gradient-to-br from-white to-pink-300 shadow-2xl flex items-center justify-center pulse-animation">
+                        <span class="text-black text-5xl font-bold">?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="card-flip w-36 h-48" id="card4">
+                <div class="card-inner">
+                    <div class="card-front bg-white shadow-xl flex items-center justify-center">
+                        <span class="text-black text-4xl font-bold">?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="card-flip w-36 h-48" id="card5">
+                <div class="card-inner">
+                    <div class="card-front bg-white shadow-xl flex items-center justify-center">
+                        <span class="text-black text-4xl font-bold">?</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Random Button -->
+    <div class="text-center mb-8">
+        <button id="randomBtn" class="bg-gradient-to-r from-rose-600 to-rose-500 hover:from-pink-500 hover:to-pink-600 text-white font-bold py-6 px-12 rounded-full text-2xl shadow-xl transform hover:scale-105 transition-all duration-200">
+            SPIN
+        </button>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto slide-in">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">🎉 Manhwa ที่คุณสุ่มได้!</h2>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                
+                <div class="flex flex-col md:flex-row gap-6">
+                    <!-- Cover Image -->
+                    <div class="md:w-1/3">
+                <div id="coverImage"
+                    class="w-full h-80 rounded-lg shadow-lg bg-cover bg-center bg-no-repeat">
+                </div>
+            </div>
+                    
+                    <!-- Details หลังสุ่มได้ -->
+                    <div class="md:w-2/3">
+                        <h3 id="cartoonTitle" class="text-3xl font-bold text-gray-800 mb-4">ชื่อการ์ตูน</h3>
+                        <div class="mb-6">
+                            <h4 class="text-lg font-semibold text-gray-700 mb-2">📖 เนื้อเรื่องย่อ:</h4>
+                            <p id="cartoonSummary" class="text-gray-600 leading-relaxed">เนื้อเรื่องย่อจะแสดงที่นี่</p>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button id="detailsBtn" class="bg-[#DB3464] hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                                
+                                ✨ Let's go
+                                
+                            </button>
+                            <button id="randomAgainBtn" class="bg-[#FF45A2] hover:bg-pink-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                                🎲 SPIN AGAIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </body>
+   
+    <script>
+        // ข้อมูล Manhwa
+        const cartoons = [
+            {
+                title: "Painter Of The Night.jpg",
+                summary: "“ยุนซึงโฮ” คุณชายผู้ได้รับขนานนามว่าเป็น ชายผู้บ้าตัณหา แห่งยุคโชซอน  ออกตามหา แพคนากยอม  จิตรกรวาดภาพเร้ากำหนัด",
+                genre: "BL / Drama / Historical / Romance",
+                status: "Completed",
+                image: "img/painter of the night.jpg" 
+            },
+            {
+                title: "Royal Love Record",
+                summary: "Seo-an ข้ารับใช้หนุ่มที่ต้องเข้าไปพัวพันกับความสัมพันธ์อันลึกซึ้งและลับๆ กับชายอีกคนในวังนามว่า Cheong-rok ผู้ที่เคยเป็นนักโทษและมีอดีตลึกลับที่เกี่ยวพันกับราชวงศ์",
+                genre: "BL/ Historical / Romance",
+                status: "Ongoing",
+                image: "img/Royal Love Records.png"
+            },
+            {
+                title: "JINX",
+                summary: "'จูแจคยอง' แชมป์รุ่นไลฟ์เฮฟวีเวตของการแข่งขันศิลปะการต่อสู้แบบผสมระดับโลก  และไม่เคยพ่ายแพ้ให้กับใครเลย แต่สิ่งหนึ่งที่คนอื่นไม่รู้คือเขามีการแก้เคล็ดบางอย่าง",
+                genre: "BL / Drama / Romance",
+                status: "Ongoing",
+                image: "img/JINX.png" 
+            },
+            {
+                title: "Monday Savior",
+                summary: "แค่เพียงเพราะเขาชื่อ 'วอนโยอิล (ในภาษาเกาหลีหมายถึง วันจันทร์)' เลยทำให้เขาโดนเพื่อนที่โรงเรียนรังแกทุกวันจันทร์",
+                genre: "แอคชั่น, ผจญภัย",
+                status: "Ongoing",
+                image: "img/mondaypok.png" 
+            },
+            {
+                title: "Pearl Boy",
+                summary: "แค่เพียงเพราะเขาชื่อ 'วอนโยอิล (ในภาษาเกาหลีหมายถึง วันจันทร์)' เลยทำให้เขาโดนเพื่อนที่โรงเรียนรังแกทุกวันจันทร์",
+                genre: "BL / Drama / Romance",
+                status: "Completed",
+                image: "img/Pearl Boy.jpg"
+            },
+            {
+                title: "A Twisted Fate",
+                summary: "เดมิเดรค สิ่งมีชีวิตในตำนานที่ใฝ่ฝันจะก้าวขึ้นเป็นมังกร กลับล้มเหลวอย่างน่าเศร้า จิตใจของมันจึงเต็มไปด้วยความเคียดแค้นในร่างของอสรพิษโชคร้าย ชะตากรรม",
+                genre: "แอคชั่น, ผจญภัย",
+                status: "Ongoing",
+                image: "img/A Twisted Fate.jpg"
+            },
+            {
+                title: "FlashLight",
+                summary: "'ยูจิน ฮาร์ท' ชายหนุ่มผู้ทำงานพาร์ตไทม์อย่างยากลำบากเพื่อเอาชีวิตรอดอยู่ใน LA  เขารักในการร้องเพลง แต่ด้วยเหตุผลบางอย่างจึงไม่สามารถร้องเพลงต่อหน้าคนอื่นได",
+                genre: "BL / Romance",
+                status: "Ongoing",
+                image: "img/FlashLight.png"
+            },
+            {
+                title: "Codename March",
+                summary: "เซฮวา' เบือนหน้าหนีราวกับไม่อยากมีเรื่องด้วย  มันเป็นการยั่วโมโหอย่างเห็นได้ชัดและเป็นการหาเรื่องกันทุกวัน  ต่อให้เขาจะชินกับมันแล้ว แต่ไม่ได้หมายความว่าเขาจะไม่รู้สึกอะไร",
+                genre: "BL / Drama / Romance ",
+                status: "Ongoing",
+                image: "img/Codename March.jpg"
+            }
+        ];
+
+        let selectedCartoon = null;
+        let isRandomizing = false;
+
+        // Elements
+        const randomBtn = document.getElementById('randomBtn');
+        const resultModal = document.getElementById('resultModal');
+        const randomAgainBtn = document.getElementById('randomAgainBtn');
+        const detailsBtn = document.getElementById('detailsBtn');
+
+        // Random function
+        function getRandomCartoon() {
+            const randomIndex = Math.floor(Math.random() * cartoons.length);
+            return cartoons[randomIndex];
+        }
+
+        // Card animation
+        function animateCards() {
+            const cards = document.querySelectorAll('.card-flip');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.transform = 'rotateY(360deg)';
+                    setTimeout(() => {
+                        card.style.transform = 'rotateY(0deg)';
+                    }, 300);
+                }, index * 100);
+            });
+        }
+
+        // Show result
+        function showResult(cartoon) {
+            document.getElementById('cartoonTitle').textContent = cartoon.title;
+            document.getElementById('cartoonSummary').textContent = cartoon.summary;
+
+  // อัปเดตรูปปก
+        const coverImage = document.getElementById('coverImage');
+            coverImage.className =
+            'w-full h-80 rounded-lg shadow-lg bg-cover bg-center bg-no-repeat flex items-center justify-center';
+            coverImage.style.backgroundImage = `url('${cartoon.image}')`;
+            coverImage.innerHTML = ''; // ลบไอคอน 📚 ออก
+
+            resultModal.classList.remove('hidden');
+            resultModal.classList.add('flex');
+        }
+
+            randomBtn.addEventListener('click', () => {
+            if (isRandomizing) return;
+            
+            isRandomizing = true;
+            randomBtn.disabled = true;
+            randomBtn.textContent = '🎲 กำลังสุ่ม...';
+            
+            animateCards();
+            
+            setTimeout(() => {
+                selectedCartoon = getRandomCartoon();
+                showResult(selectedCartoon);
+                
+                isRandomizing = false;
+                randomBtn.disabled = false;
+                randomBtn.textContent = 'SPIN';
+            }, 1500);
+            });
+
+            closeModal.addEventListener('click', () => {
+                resultModal.classList.add('hidden');
+                resultModal.classList.remove('flex');
+            });
+
+            randomAgainBtn.addEventListener('click', () => {
+                resultModal.classList.add('hidden');
+                resultModal.classList.remove('flex');
+                
+                setTimeout(() => {
+                    randomBtn.click();
+                }, 300);
+            });
+
+            // ✅ เพิ่มโค้ดสำหรับปุ่ม Let's go
+            detailsBtn.addEventListener('click', () => {
+                if (selectedCartoon) {
+                    // ส่งชื่อการ์ตูนไปหน้า details.html ผ่าน query string
+                    const encodedTitle = encodeURIComponent(selectedCartoon.title);
+                    window.location.href = `Detail.html?title=${encodedTitle}`;
+                } else {
+                    alert('กรุณาสุ่มการ์ตูนก่อน');
+                }
+            });
+
+            // ปิด modal เมื่อคลิกข้างนอก
+            resultModal.addEventListener('click', (e) => {
+                if (e.target === resultModal) {
+                    resultModal.classList.add('hidden');
+                    resultModal.classList.remove('flex');
+                }
+            });
+            </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fe2bae8795a9f9',t:'MTc1ODAwMjcxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

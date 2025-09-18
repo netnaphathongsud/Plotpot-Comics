@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shutline</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&display=swap');
+        .body {
+            font-family: "Baloo Bhaijaan 2", sans-serif;
+        }
+        .manhwa-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .manhwa-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.2);
+        }
+        .status-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 10;
+        }
+  </style>
+</head>
+<body class="bg-pink-100 font-sans">
+    
+     <!-- แจ้งเตือน Warning -->
+    <div id="ageWarning" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 text-center shadow-2xl">
+            <div class="text-6xl mb-4">🔞</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Content Warning❗️</h2>
+            <p class="text-gray-600 font-medium mb-3">This manhwa contains mature content ⚠️</p>
+            <p1 class="text-gray-600 font-semibold mb-4 ">Are you 18 or older? ⚠️</p1>
+            <div class="flex gap-4 justify-center mt-6">
+                <button onclick="confirmAge()" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-6 py-2 rounded-lg font-bold transition-colors">
+                    close
+                </button>
+                <button onclick="window.history.back()" class="bg-red-700 hover:bg-rose-600 text-white px-6 py-2 rounded-lg font-bold transition-colors">
+                    I’m 18+
+                </button>
+            </div>
+        </div>
+    </div>
+   
+    <!--รูปปกยาว -->
+<div class="relative flex md:flex-row gap-6 p-6 shadow-md bg-cover bg-center min-h-[350px]"
+     style="background-image: url('img/shutlinepro.jpg');">
+  
+  <!-- Layer สำหรับ opacity -->
+  <div class="absolute inset-0 bg-white/20"></div>
+
+  <!-- เนื้อหาด้านใน -->
+  <div class="relative flex md:flex-row gap-6 w-full">
+    <img src="img/shutline.jpg" alt="Shutline"
+         class="w-64 h-80 ml-20 rounded-xl shadow">
+    
+    <div class="flex flex-col justify-between flex-1 mt-20 text-black">
+      <!-- ชื่อเรื่อง -->
+      <div>
+        <h1 class="text-4xl font-extrabold mb-2">Shutline</h1>
+        <p class="mt-2"><b>Status:</b> Ongoing</p>
+        <p><b>Author:</b> KYOU</p>
+        <p><b>Genre(s):</b> BL / Drama</p>
+        <p><b>Alternative:</b> Monday Savior</p>
+      </div>
+
+      <!-- ปุ่ม -->
+      <div class="mt-4 flex items-center gap-4">
+        <button class="bg-[#DB3464] hover:bg-pink-600 text-white font-semibold px-4 py-2 rounded-md shadow">Add To Mylist</button>
+        <button class="share-btn bg-[#F8C9DC] hover:bg-pink-600/80 text-black p-3 rounded-lg shadow-lg transition-all duration-300 hover:scale-105" title="แชร์">
+          <!-- icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-1 text-yellow-400 text-xl">
+          ★★★★★
+        </div>
+        <span class="text-gray-200 font-semibold">9.4</span>
+      </div>
+   
+        <!-- แท็ก -->
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-[#fc92c7] rounded-full text-sm font-semibold">🏷️BL </span>
+          <span class="px-3 py-1 bg-[#fc92c7] rounded-full text-sm font-semibold">🏷️Ongoing</span>
+          <span class="px-3 py-1 bg-[#fc92c7] rounded-full text-sm font-semibold">🏷️Romance</span>
+          <span class="px-3 py-1 bg-[#fc92c7] rounded-full text-sm font-semibold">🏷️Shutline</span>
+        </div>
+      </div>
+    </div>
+
+</div>
+  <!-- Container -->
+  <div class="max-w-7xl mx-auto p-6">
+      <br><br>
+    <!-- เนื้อเรื่องย่อ -->
+    <div class="bg-pink-200 mt-6 p-6 rounded-2xl shadow-md">
+      <h2 class="text-xl font-bold mb-3">เนื้อเรื่องย่อ</h2>
+      <p class="text-gray-700 leading-relaxed">
+        จากช่างซ่อมรถบนถนนที่ผู้คนทำงานหนักเพื่อซ่อมรถที่พังบนถนน  ในที่สุดเขาก็ได้พบกับเจค   เขาพยายามทำให้เจคขุ่นเคืองซึ่งทำให้เขามองเห็นเรื่องทางเพศ  แต่เขาบังคับให้ส่งข้อมูลการติดต่อของเขาเพราะเขาไม่อยากคิดถึงเจคซึ่งจ่ายค่าครองชีพเป็นเวลาหลายเดือนในแต่ละครั้ง แต่ไม่นานหลังจากรู้ว่าเจคมีส่วนเกี่ยวข้องกับเหตุการณ์อันตราย  พระเจ้าก็ทรงสัญชาตญาณว่าเขาต้องอยู่ห่างจากเขาเพื่อไม่ให้เข้าไปพัวพันกับเหตุการณ์นั้น แต่อย่างใดเขาก็ไม่สามารถกำจัดเขาออกไปได้ 
+      </p>
+    </div>
+
+    <br><br>
+ <!-- ลิงก์ platforms -->
+    <div class="bg-pink-200 rounded-2xl shadow-lg p-6 mt-6">
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">📖 Read on these platforms :</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+    <!-- Lezhin -->
+    <a href="https://lezhin.com" target="_blank"
+       class="bg-pink-50 hover:bg-pink-100 p-4 rounded-2xl text-center transition-colors border-2 border-pink-200 hover:border-pink-300">
+      <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center ">
+        <img src="img/Boomtoon.png" alt="Lezhin Logo" class="w-12 h-12 object-contain rounded-3xl">
+      </div>
+      <span class="text-black font-semibold">Boomtoon</span>
+      <p class="text-gray-700 font-medium">ส่งตรงมังฮวาฮิตจากเกาหลี</p>
+    </a>
+
+    <!-- Webtoon -->
+    <a href="https://webtoon.com" target="_blank"
+       class="bg-pink-50 hover:bg-pink-100 p-4 rounded-2xl text-center transition-colors border-2 border-pink-200 hover:border-pink-300">
+      <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
+        <img src="img/Logo_Lezhin_Comics.svg.png"" alt="Webtoon Logo" class="w-12 h-12 object-contain rounded-3xl">
+      </div>
+      <span class="text-black font-semibold">Lezhin</span>
+      <p class="text-gray-700 font-medium">ส่งตรงมังฮวาฮิตจากเกาหลี</p>
+       
+    </a>
+
+  </div>
+</div>
+
+    
+   
+<br><br><br><br>
+    
+<!-- Recommended -->
+    <div class="bg-pink-200 mt-6 p-6 rounded-2xl shadow-md">
+      <h2 class="text-xl font-bold mb-4">Recommended</h2>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">       
+        <!-- การ์ด -->
+        <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+            <a href="Detail.html.html" class="block">       
+            <div class="aspect-[4/4] relative">
+                        <img src="img/Spilled Blood.png" 
+                             alt="shutline" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-green-500 text-white text-xs px-2 py-1 rounded-full font-medium">Ongoing</div>      
+                    </div>
+                    
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">Shutline</h4>
+                        <p class="text-xs text-gray-500 mb-1">KYOU</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Drama</p>
+                        <hr class="my-2 border-gray-50
+                        .0">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a> 
+                </div>
+      </div>
+    </div>
+
+<br><br>
+    
+
+<!-- หากคุณชอบ -->
+    <div class="bg-pink-200 mt-6 p-6 rounded-2xl shadow-md">
+      <h2 class="text-xl font-bold mb-4">หากคุณชอบ <span class="text-pink-500">Monday Savior !</span></h2>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+            <a href="Detail.html.html" class="block">       
+            <div class="aspect-[4/4] relative">
+                        <img src="img/เควสด้ายแดง.png" 
+                             alt="Red String Quests" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-green-500 text-white text-xs px-2 py-1 rounded-full font-medium">Ongoing</div>
+                        
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">Red String Quests</h4>
+                        <p class="text-xs text-gray-500 mb-1">lok</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Drama</p>
+                        <hr class="my-2 border-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a> 
+                </div>
+       
+                <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+                    <a href="Detail.html.html" class="block">
+                    <div class="aspect-[4/4] relative">
+                        <img src="img/Love is an Illusion Superstar pok.jpg" 
+                             alt="shutline" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-green-500 text-white text-xs px-2 py-1 rounded-full font-medium">Ongoing</div>
+                        
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">Love is an Illusion Superstar</h4>
+                        <p class="text-xs text-gray-500 mb-1">losdfe</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Drama</p>
+                        <hr class="my-2 border-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+        
+                <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+                    <a href="Detail.html.html" class="block">
+                    <div class="aspect-[4/4] relative">
+                        <img src="img/Pearl Boy.jpg" 
+                             alt="shutline" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-red-700 text-white text-xs px-2 py-1 rounded-full font-medium">Completed</div>
+                        
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">Pearl Boy</h4>
+                        <p class="text-xs text-gray-500 mb-1">leepado&MOSCARETO</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Drama</p>
+                        <hr class="my-2 border-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+       
+                <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+                    <a href="Detail.html.html" class="block">
+                    <div class="aspect-[4/4] relative">
+                        <img src="img/the alpha agenda.jpg" 
+                             alt="shutline" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-green-500 text-white text-xs px-2 py-1 rounded-full font-medium">Ongoing</div>
+                        
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">The Alpha Agenda</h4>
+                        <p class="text-xs text-gray-500 mb-1">TR&studio malans</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Romance / Omegaverse</p>
+                        <hr class="my-2 border-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+       
+                <div class="manhwa-card bg-white rounded-2xl overflow-hidden cursor-pointer shadow-lg shadow-pink-100">
+                    <a href="Detail.html.html" class="block">
+                    <div class="aspect-[4/4] relative">
+                        <img src="img/SIGN.jpg" 
+                             alt="shutline" 
+                             class="w-full h-full object-cover">
+                        <div class="status-badge bg-red-700 text-white text-xs px-2 py-1 rounded-full font-medium">Completed</div>
+                        
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-bold text-[20px] mb-1 truncate text-gray-800">SIGN</h4>
+                        <p class="text-xs text-gray-500 mb-1">Ker</p>
+                        <p class="text-xs text-gray-500 mb-1">BL / Drama</p>
+                        <hr class="my-2 border-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400 text-xs">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-gray-500">4.9</span>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+   <div class="bg-white rounded-2xl shadow-lg border border-pink-200 overflow-hidden mt-6 w-full max-w-[76rem] mx-auto">
+
+
+  <div class="bg-gradient-to-r from-pink-400 to-rose-400 p-6">
+    <h3 class="text-2xl font-semibold text-white">Community</h3>
+  </div>
+
+  <!-- Comment Input -->
+  <div class="p-6 border-b border-pink-100">
+    <textarea id="commentInput" placeholder="แสดงความคิดเห็นของคุณ..."
+      class="w-full p-4 border-2 border-pink-200 rounded-xl focus:border-pink-400 focus:outline-none resize-none transition-colors"
+      rows="3"></textarea>
+    <div class="flex justify-end mt-3">
+      <button onclick="postComment()"
+        class="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-6 py-2 rounded-full hover:from-pink-500 hover:to-rose-500 transition-all duration-200 font-medium shadow-md hover:shadow-lg">
+        โพสต์
+      </button>
+    </div>
+  </div>
+
+  <!-- Comments List -->
+  <div id="commentsList" class="p-6 space-y-4">
+    <div class="comment-item bg-pink-50 rounded-xl p-4 border border-pink-100">
+      <div class="flex items-start gap-3">
+        <div
+          class="w-10 h-10 bg-gradient-to-br from-pink-300 to-rose-300 rounded-full flex items-center justify-center text-white font-bold">
+          A</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-medium text-gray-800">อานนา</span>
+            <span class="text-sm text-gray-500">2 ชั่วโมงที่แล้ว</span>
+          </div>
+          <p class="text-gray-700 mb-2">เรื่องนี้น่ารักมากเลย! รอตอนต่อไปแล้ว 💕</p>
+          <div class="flex items-center gap-4">
+            <button onclick="likeComment(this)"
+              class="text-pink-500 hover:text-pink-600 text-sm flex items-center gap-1 transition-colors">
+              <span>👍</span> <span class="like-count">12</span>
+            </button>
+            <button onclick="toggleReply(this)"
+              class="text-pink-500 hover:text-pink-600 text-sm font-medium transition-colors">ตอบกลับ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+  <br><br><br><br><br>
+  <!-- Footer -->
+    <footer class="bg-pink-600 text-white px-8 py-10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-8">
+    
+    <!-- Left -->
+    <div class="w-full md:w-1/3">
+      <img src="img/LOGOPLOTPOT.png" alt="PlotPot Comics Logo" class="w-20" >
+      <h1 class="text-2xl font-bold text-white-800 mb-4">Plotpot Comics</h1>
+      <p>🌸 Find the comic you'll love!</p>
+      <p>✨ Content updated daily</p>
+      <p>💖 A story that will make you fall in love.</p>
+      <div class="flex space-x-4 mt-4">
+        <a href="https://www.instagram.com/kyuded?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src="img/Instagram_logo.svg.png" alt="Instagram" class="w-8"></a>
+        <a href="https://line.me/ti/p/rdNMH78c42"><img src="img/LINE_logo.svg.png" alt="Line" class="w-8"></a>
+        <a href="https://www.instagram.com/leeeeesangwon?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><img src="img/x_logo.png" alt="Mail" class="w-9"></a>
+      </div>
+    </div>
+
+   
+    <div>
+      <h3 class="font-bold text-lg mb-3">⭐ Main Menu</h3>
+      <ul class="space-y-2">
+        <li><a href="index.html" class="hover:underline">🏠 Home</a></li>
+        <li><a href="#" class="hover:underline">🎀 Manhwa Girl / Boy</a></li>
+        <li><a href="index.html" class="hover:underline">🎀 Manhwa BL</a></li>
+        <li><a href="Popular.html" class="hover:underline">🔥 Popular</a></li>
+        <li><a href="Random.html" class="hover:underline">🎲 Random</a></li>
+      </ul>
+    </div>
+
+    <!-- Category -->
+    <div>
+      <h3 class="font-bold text-lg mb-3">💫 Category</h3>
+      <ul class="space-y-2">
+        <li><a href="Romance.html" class="hover:underline">💖 Romance</a></li>
+        <li><a href="Drama.html" class="hover:underline">😭 Drama</a></li>
+        <li><a href="Fantacy.html" class="hover:underline">🧚 Fantasy</a></li>
+        <li><a href="Comedy.html" class="hover:underline">🎭 Comedy / Slice of Life</a></li>
+        <li><a href="Historical.html" class="hover:underline">🏯 Historical</a></li>
+        <li><a href="Omegaverse.html" class="hover:underline">🐺 Omegaverse</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="border-t border-white/50 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-sm">
+    <p>© 2024 PlotPot Comics All rights reserved.</p>
+    <div class="flex space-x-6 mt-2 md:mt-0">
+      <a href="#" class="hover:underline">📑 Terms of Use</a>
+      <a href="#" class="hover:underline">🏯 Privacy Policy</a>
+      <a href="#" class="hover:underline">📞 Connect With Us</a>
+    </div>
+  </div>
+</footer>
+
+
+            <script>
+            let commentId = 1;
+
+            function confirmAge() {
+            document.getElementById('ageWarning').classList.add('hidden');
+            // ถ้ามี #mainContent ก็โชว์ได้
+            const mainContent = document.getElementById('mainContent');
+            if (mainContent) mainContent.classList.remove('hidden');
+            }
+
+            // ✅ ฟังก์ชันโพสต์คอมเมนต์
+            function postComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (text === '') {
+                alert('กรุณาเขียนคอมเมนต์');
+                return;
+            }
+
+            const commentsList = document.getElementById('commentsList');
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item bg-pink-50 rounded-lg p-4 border border-pink-100';
+            newComment.innerHTML = `
+                <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-blue-300 rounded-full flex items-center justify-center text-white font-bold">
+                    คุณ
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                    <span class="font-medium text-gray-800">คุณ</span>
+                    <span class="text-sm text-gray-500">เมื่อกี้นี้</span>
+                    </div>
+                    <p class="text-gray-700 mb-2">${text}</p>
+                    <div class="flex items-center gap-4">
+                    <button onclick="likeComment(this)" class="text-pink-500 hover:text-pink-600 text-sm flex items-center gap-1">
+                        <span>👍</span> <span class="like-count">0</span>
+                    </button>
+                    <button onclick="toggleReply(this)" class="text-gray-500 hover:text-gray-600 text-sm">ตอบกลับ</button>
+                    </div>
+                    <div class="reply-section hidden mt-3">
+                    <div class="bg-white rounded-lg p-3 mb-2">
+                        <textarea placeholder="เขียนการตอบกลับ..." class="w-full p-2 border border-pink-200 rounded resize-none" rows="2"></textarea>
+                        <div class="flex justify-end mt-2">
+                        <button onclick="postReply(this)" class="bg-pink-400 hover:bg-pink-500 text-white px-4 py-1 rounded text-sm">
+                            ตอบกลับ
+                        </button>
+                        </div>
+                    </div>
+                    <div class="replies-list space-y-2"></div>
+                    </div>
+                </div>
+                </div>
+            `;
+            
+              commentsList.insertBefore(newComment, commentsList.firstChild);
+              input.value = '';
+            }
+
+            // ✅ ไลค์คอมเมนต์
+            function likeComment(button) {
+              const countSpan = button.querySelector('.like-count');
+              let count = parseInt(countSpan.textContent);
+              count++;
+              countSpan.textContent = count;
+              button.classList.add('text-pink-600');
+            }
+
+            // ✅ เปิด/ปิดกล่องตอบกลับ
+            function toggleReply(button) {
+              const commentItem = button.closest('.comment-item');
+              const replySection = commentItem.querySelector('.reply-section');
+              if (replySection.classList.contains('hidden')) {
+                replySection.classList.remove('hidden');
+                button.textContent = 'ซ่อนการตอบกลับ';
+              } else {
+                replySection.classList.add('hidden');
+                button.textContent = 'ตอบกลับ';
+              }
+            }
+
+            // ✅ โพสต์การตอบกลับ
+            function postReply(button) {
+              const replySection = button.closest('.reply-section');
+              const textarea = replySection.querySelector('textarea');
+              const text = textarea.value.trim();
+
+              if (text === '') {
+                alert('กรุณาเขียนการตอบกลับ');
+                return;
+              }
+
+              const repliesList = replySection.querySelector('.replies-list');
+              const newReply = document.createElement('div');
+              newReply.className = 'bg-white rounded-lg p-3 ml-4 border-l-4 border-pink-200';
+              newReply.innerHTML = `
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-medium text-gray-700 text-sm">คุณ</span>
+                  <span class="text-xs text-gray-500">เมื่อกี้นี้</span>
+                </div>
+                <p class="text-gray-600 text-sm">${text}</p>
+              `;
+              
+              repliesList.appendChild(newReply);
+              textarea.value = '';
+            }
+            </script>
+
+
+</body>
+</html>
